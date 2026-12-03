@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {advance,stageTimes,durationText,liveKeys} from './timer.js';
+test('next stage saves exact elapsed time and starts next stage',()=>{let l={route:'A',index:0,times:[1000]};advance(l,138000);advance(l,201000);assert.deepEqual(stageTimes(l),{uberWait:137000,uberRide:63000});assert.equal(durationText(137000),'2 min 17 sec');});
+test('restored timestamps retain elapsed time',()=>{let l=JSON.parse(JSON.stringify({route:'B',index:0,times:[1000]}));advance(l,301000);assert.equal(stageTimes(l).uberWait,300000);});
+test('route B has separate microbus wait and ride and cannot advance beyond finish',()=>{let l={route:'B',index:0,times:[0]};for(let i=0;i<liveKeys('B').length;i++)advance(l,(i+1)*1000);assert.equal(advance(l,50000),false);assert.equal(stageTimes(l).busWait,1000);assert.equal(stageTimes(l).busRide,1000);});
