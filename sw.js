@@ -1,4 +1,4 @@
-const cache='smartcommute-v2.3';const assets=['./','./index.html','./style.css','./app.js?v=23','./timer.js','./engine.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const cache='smartcommute-v2.4';const assets=['./','./index.html','./style.css?v=24','./app.js?v=24','./timer.js','./engine.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(assets.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('smartcommute-')&&k!==cache).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;if(e.request.mode==='navigate'){e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>r.ok?r: caches.match('./index.html')).catch(()=>caches.match('./index.html')));return;}e.respondWith(caches.open(cache).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));});
